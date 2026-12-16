@@ -111,9 +111,9 @@ public class JwtUtils {
     }
 
     public String getPhoneNumberFromJwtToken(String token) {
-        String phoneNumber = Jwts.parser().setSigningKey(rsaPublicKey)
-                .parseClaimsJws(token)
-                .getBody().get("phoneNumber")
+        String phoneNumber = Jwts.parser().verifyWith(rsaPublicKey).build()
+                .parseSignedClaims(token)
+                .getPayload().get("phoneNumber")
                 .toString();
         log.info("===> phone number is {}", phoneNumber);
         return phoneNumber;
@@ -121,7 +121,7 @@ public class JwtUtils {
 
     public boolean validateJwtToken(String authToken) {
         try {
-            Jwts.parser().setSigningKey(rsaPublicKey).parseClaimsJws(authToken);
+            Jwts.parser().verifyWith(rsaPublicKey).build().parseSignedClaims(authToken);
             return true;
         } catch (SignatureException e) {
             log.error("Invalid JWT signature: {}", e.getMessage());
