@@ -1,5 +1,6 @@
 version: 2
 updates:
+  # Maven dependencies, plugins, and the Maven wrapper
   - package-ecosystem: maven
     directory: "/"
     schedule:
@@ -7,3 +8,50 @@ updates:
       time: '21:00'
       timezone: Asia/Jakarta
     open-pull-requests-limit: 10
+    commit-message:
+      prefix: build
+      include: scope
+    # Minor and patch updates share one PR per group; each major update gets its own PR
+    groups:
+      spring:
+        patterns:
+          - "org.springframework*"
+          - "org.springdoc*"
+        update-types: [ minor, patch ]
+      test-dependencies:
+        patterns:
+          - "org.testcontainers*"
+          - "io.rest-assured*"
+        update-types: [ minor, patch ]
+      maven-minor-patch:
+        patterns: [ "*" ]
+        update-types: [ minor, patch ]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: '21:00'
+      timezone: Asia/Jakarta
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      github-actions:
+        patterns: [ "*" ]
+
+  - package-ecosystem: docker
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: '21:00'
+      timezone: Asia/Jakarta
+    commit-message:
+      prefix: build
+      include: scope
+    # Stay on the JDK 25 LTS image; upgrade the Java version deliberately together with pom.xml
+    ignore:
+      - dependency-name: eclipse-temurin
+        update-types: [ "version-update:semver-major" ]
