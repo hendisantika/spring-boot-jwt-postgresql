@@ -14,7 +14,7 @@
     <name>spring-boot-jwt-postgresql</name>
     <description>spring-boot-jwt-postgresql</description>
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <org.testcontainers.version>1.21.4</org.testcontainers.version>
         <io.rest-assured.version>7.0.0</io.rest-assured.version>
     </properties>
@@ -144,6 +144,23 @@
 
     <build>
         <plugins>
+            <!-- Since JDK 23, annotation processors on the classpath no longer run implicitly -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </path>
+                        <path>
+                            <groupId>org.springframework.boot</groupId>
+                            <artifactId>spring-boot-configuration-processor</artifactId>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
